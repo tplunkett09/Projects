@@ -35,6 +35,7 @@ h2 span{font:500 14px Inter,sans-serif;color:var(--soft)}
 .card b{display:block;font:600 17px/1.25 Sora,Inter,sans-serif;margin-bottom:4px}
 .card p{margin:0 0 6px;color:var(--soft);font-size:15px;line-height:1.45}
 .card small{font-size:13px;color:var(--soft)}
+.card em{display:block;margin-top:6px;font-style:normal;font-size:13px;font-weight:500;color:light-dark(#b23f22,#ff9a7d)}
 .past .card{background:transparent}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 18px 40px}
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}svg.art{max-height:190px;order:-1}}
@@ -88,6 +89,7 @@ const P=[
  ['cur','Bible Timeline','Events of the Bible in order, with dates and scripture references.','https://tplunkett09.github.io/BibleTimeline/','Dec 2026','#b9a3f0'],
  ['cur','Sunday School Notes','Notes, questions, prayer requests and group chat for each week\'s chapter.','https://vbcbackgate.github.io/SundaySchoolClass/','Dec 2026','#9fd3c7'],
  ['cur','CCA Auction','Check-in, items, winners and checkout for a charity auction.','https://tplunkett09.github.io/CCA-Auction/','Dec 2026','#8ec5ff'],
+ ['cur','Sermon and notes library','My sermons and notes, searchable by topic and Scripture, with preaching history.','https://claude.ai/artifact/GeS5D3hfT5NJvoD6eKb7du','Dec 2026','#c9a3e8','Opens in Claude. Sign-in needed, private to me.'],
  ['past','Lot Flip 2 (beta)','The freestyle sandbox city version of Lot Flip.','https://tplunkett09.github.io/Lot-Flip-Beta/','Nov 2026','#ff9a7d'],
  ['past','The Long Road West','A frontier survival prototype set in 1846.','https://tplunkett09.github.io/MOT/','Nov 2026','#e0b98a'],
  ['past','Pirates: World Edition','Sail the seas, enter ports, fire broadsides and board enemy ships.','https://tplunkett09.github.io/pirates/index.html','Oct 2026','#8ec5ff'],
@@ -95,8 +97,8 @@ const P=[
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 for(const id of ['cur','past'])
- document.getElementById(id).innerHTML=P.filter(p=>p[0]===id).map(([,n,d,u,m,c])=>
-  `<a class="card" href="${esc(u)}"><span class="ico" style="background:${c}">${esc(n[0])}</span><span><b>${esc(n)}</b><p>${esc(d)}</p><small>${esc(m)}</small></span></a>`).join('');
+ document.getElementById(id).innerHTML=P.filter(p=>p[0]===id).map(([,n,d,u,m,c,x])=>
+  `<a class="card" href="${esc(u)}"><span class="ico" style="background:${c}">${esc(n[0])}</span><span><b>${esc(n)}</b><p>${esc(d)}</p><small>${esc(m)}</small>${x?`<em>${esc(x)}</em>`:''}</span></a>`).join('');
 }
 </script>
 </body>
